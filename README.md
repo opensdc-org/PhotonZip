@@ -18,7 +18,7 @@ and tomography data. It ships two codecs:
 - [MANS](https://github.com/hpdps-group/MANS) (ADM mapping + ANS) in P-mode on the
   DCU, for uint16/uint32 tensors with 1-3 dimensions.
 - Emits complete MANS streams that the upstream MANS CPU backend can decode.
-- HDF5 filter plugin `H5Z-MANS` (filter ID `32032`, same as upstream H5Z-MANS).
+- HDF5 filter plugin `H5Z-MANS` (filter ID `32035`, registered with The HDF Group; same as on `main`).
 
 Both codecs can be combined with the optional global inter-slice delta
 preprocessing (`photonzip.preprocess`), which runs on the CPU or, in DCU builds,
@@ -324,8 +324,13 @@ are the same either way.
 
 `H5Z-MANS` (DCU builds) accepts uint16/uint32 datasets and takes the ADM geometry
 from the chunk shape (last chunk dimension as `nx`, see "MANS geometry"). Pass `compression_opts=(0,)` (P-mode) or nothing. It
-stores the same parameters as the upstream MANS plugin, so the upstream CPU
-plugin can read the data; do not put both plugins on one `HDF5_PLUGIN_PATH`.
+stores the same parameters as the CPU plugin on the `main` branch, so that plugin
+can read the data; do not put both plugins on one `HDF5_PLUGIN_PATH`.
+
+The filter ID 32035 is the one The HDF Group registered for MANS. Earlier versions used
+32032, which is now registered to BitRound. Datasets written by them still carry 32032 and
+cannot be read by this plugin: read them with a build from before this change (commit
+`7d70a48` or older) and write them again. Upstream MANS still used 32032 in December 2026.
 
 ```bash
 export HDF5_PLUGIN_PATH=$PWD/build/bin/plugins

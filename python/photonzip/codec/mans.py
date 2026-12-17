@@ -12,8 +12,8 @@ try:
 except ModuleNotFoundError:
     _native = import_module("_native")
 
-# Same ID as the upstream H5Z-MANS plugin; see filters/include/photonzip_h5z_ids.h.
-H5Z_FILTER_MANS_ID = 32032
+# The ID registered with The HDF Group for MANS; see filters/include/photonzip_h5z_ids.h.
+H5Z_FILTER_MANS_ID = 32035
 MANS_MODE_P = 0
 
 
