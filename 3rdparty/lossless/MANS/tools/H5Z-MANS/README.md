@@ -8,7 +8,7 @@
 This repository provides:
 
 - An HDF5 shared-library filter plugin loadable via `HDF5_PLUGIN_PATH`
-- The MANS filter (`id = 32032`)
+- The MANS filter (`id = 32035`)
 - Benchmark and test executables for MANS, ZSTD, SZ3, GZIP, FSE, and uncompressed I/O
 - MPI-based HDF5 read/write microbenchmarks
 - Support for unsigned integer datasets (`u16` and `u32` in the MANS path)
@@ -17,7 +17,7 @@ This repository provides:
 
 The following filter IDs are used by the test tools:
 
-- `MANS`: `32032`
+- `MANS`: `32035`
 - `FSE`: `32028`
 - `ZSTD`: `32015`
 - `SZ3`: `32024`

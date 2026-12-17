@@ -54,6 +54,10 @@ RTX 5090 (compress / decompress), 16 MiB EXAFEL: 0.04 / 0.09 GB/s -> 21.0 / 92.3
   MPI C API and link `MPI::MPI_C`; without these, OpenMPI's `mpi.h` pulls in the C++
   bindings and the test programs fail to link.
 
+`tools/H5Z-MANS/include/H5Z-MANS_filter_ids.h`, `tools/H5Z-MANS/README.md`
+- Filter ID 32035, registered with The HDF Group for MANS (HDFGroup/hdf5_plugins#311), instead
+  of 32032, which belongs to BitRound.
+
 `tools/H5Z-MANS/src/H5Z-MANS.cpp` (from the PhotonZip working copy on the RTX 5090 host)
 - The chunk geometry passes the fastest-varying (last) chunk dimension as `nx`, as the
   PhotonZip codec does (see "MANS geometry" in the top-level README).

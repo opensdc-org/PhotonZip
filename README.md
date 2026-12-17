@@ -18,7 +18,7 @@ NVIDIA GPUs (CUDA).
 
 | Codec | Data | CPU | CUDA | HDF5 filter |
 |---|---|---|---|---|
-| **MANS** (`codec="mans"`) | uint16/uint32, 1-3D | P- and R-mode, autotuned threads | P- and R-mode | `H5Z-MANS` (32032) |
+| **MANS** (`codec="mans"`) | uint16/uint32, 1-3D | P- and R-mode, autotuned threads | P- and R-mode | `H5Z-MANS` (32035) |
 | **LC** (`codec="lc"`) | uint16 | yes | - | `H5Z-LC` (32771) |
 | **PFPL** (`codec="pfpl"`) | float32, lossy (relative error bound) | yes | - | `H5Z-PFPL` (32772) |
 
@@ -268,7 +268,7 @@ streams written with either convention decode anywhere.
 
 Building PhotonZip also creates, under `build/bin/plugins/`:
 
-- `libH5Z-MANS.so` (filter ID 32032)
+- `libH5Z-MANS.so` (filter ID 32035)
 - `libH5Z-LC.so` (filter ID 32771)
 - `libH5Z-PFPL.so` (filter ID 32772)
 
@@ -278,6 +278,12 @@ are under `filters/test/` (`build/bin/filters/h5z_*_roundtrip`) and
 `tests/python/test_hdf5_filters.py`. The MPI benchmark and the 32-rank PFPL REL
 sweep are under `benchmarks/hdf5/` (their default data paths point at the RTX 5090
 host they were run on).
+
+`H5Z-MANS` uses the filter ID that The HDF Group registered for MANS, 32035
+([registry](https://github.com/HDFGroup/hdf5_plugins/blob/master/docs/RegisteredFilterPlugins.md)).
+Earlier versions used 32032, which is now registered to BitRound. Datasets written by them still
+carry 32032 and cannot be read by this plugin: read them with a build from before this change
+(commit `77ce634` or older) and write them again.
 
 `H5Z-LC` takes no `compression_opts`; the decoded size travels in the payload
 header. It accepts uint16 datasets.

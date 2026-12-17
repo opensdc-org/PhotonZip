@@ -21,7 +21,7 @@ except ModuleNotFoundError:
     _native = import_module("_native")
 
 _DEFAULT_THREADS_WARNING_EMITTED = False
-H5Z_FILTER_MANS_ID = 32032
+H5Z_FILTER_MANS_ID = 32035
 MANS_MODE_P = 0
 MANS_MODE_R = 1
 
